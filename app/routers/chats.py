@@ -18,6 +18,19 @@ class ChatPatchPayload(BaseModel):
     title: Optional[str] = None
     model_profile_id: Optional[str] = None
 
+
+from uuid import UUID
+
+@router.delete("/chats/{chat_id}")
+async def delete_chat_endpoint(chat_id: UUID, request: Request):
+    pool = request.app.state.db_pool
+
+    async with pool.acquire() as conn:
+        await crud.delete_chat(conn, chat_id)
+
+    return {"ok": True}
+
+
 @router.patch("/{chat_id}", response_model=ChatOut)
 async def patch_chat(chat_id: str, payload: ChatPatchPayload, request: Request):
     pool = get_db_pool(request.app)

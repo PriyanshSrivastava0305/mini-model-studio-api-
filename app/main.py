@@ -7,6 +7,10 @@ from .routers import chats as chats_router
 from .logging_middleware import timing_middleware
 import os
 from fastapi.middleware.cors import CORSMiddleware
+import os
+
+print("DATABASE_URL =", os.getenv("DATABASE_URL"))
+
 
 def create_app():
     app = FastAPI(title="mini-model-studio-api")

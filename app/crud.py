@@ -81,6 +81,17 @@ async def list_messages(conn: asyncpg.Connection, chat_id: UUID, limit: int = 10
     rows = await conn.fetch("SELECT * FROM messages WHERE chat_id = $1 ORDER BY created_at ASC LIMIT $2", chat_id, limit)
     return [dict(r) for r in rows]
 
+async def delete_chat(conn: asyncpg.Connection, chat_id: UUID):
+    async with conn.transaction():
+        await conn.execute(
+            "DELETE FROM messages WHERE chat_id = $1",
+            chat_id
+        )
+        await conn.execute(
+            "DELETE FROM chats WHERE id = $1",
+            chat_id
+        )
+
 
 
 # Explanation & important points
